@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coredigital-cz.github.io/final6/sitemap.xml
+Sitemap: https://instalator-urgent-bucuresti.ro/sitemap.xml

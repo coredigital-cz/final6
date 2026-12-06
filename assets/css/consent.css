@@ -1,0 +1,62 @@
+/* Răzvan Instal — banner cookies + pagini legale */
+
+/* ---------- Banner ---------- */
+.ri-cc {
+  position: fixed; z-index: 70;
+  left: 20px; bottom: 20px; width: min(440px, calc(100vw - 40px));
+  font-size: .97rem; line-height: 1.5; color: var(--text);
+}
+.ri-cc[hidden] { display: none; }
+.ri-cc-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 28px 60px -24px rgba(19,35,47,.55);
+  padding: 20px 20px 18px; max-height: calc(100vh - 40px); overflow-y: auto;
+}
+.ri-cc-title { margin: 0 0 8px; font-weight: 800; font-size: 1.12rem; color: var(--ink); line-height: 1.2; }
+.ri-cc-text { margin: 0 0 14px; color: var(--muted); }
+.ri-cc-text a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.ri-cc-prefs { display: grid; gap: 10px; margin: 0 0 16px; }
+.ri-cc-prefs[hidden] { display: none; }
+.ri-cc-row { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--stone); }
+.ri-cc-sw { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; cursor: pointer; }
+.ri-cc-sw input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ink); }
+.ri-cc-sw input:disabled { cursor: not-allowed; }
+.ri-cc-sw strong { display: block; color: var(--ink); margin-bottom: 2px; }
+.ri-cc-sw span { color: var(--muted); font-size: .92rem; }
+.ri-cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ri-cc-actions .btn { min-height: 46px; padding: 10px 14px; font-size: .98rem; }
+.ri-cc-actions [data-ri="custom"], .ri-cc-actions [data-ri="save"] { grid-column: 1 / -1; }
+.ri-cc-actions [hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .ri-cc { left: 0; right: 0; bottom: 0; width: auto; }
+  .ri-cc-card { border-radius: 16px 16px 0 0; border-width: 1px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); max-height: 88vh; }
+}
+
+/* ---------- Subsol: linkuri legale ---------- */
+.footer-legal { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: .9rem; }
+.footer-legal a, .footer-legal .linklike { color: #d4dee3; }
+.linklike {
+  background: none; border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer;
+  color: inherit; text-decoration: none;
+}
+.linklike:hover { color: var(--brass); text-decoration: underline; }
+
+/* ---------- Pagini legale ---------- */
+.legal { max-width: 780px; }
+.legal h2 { font-size: clamp(1.35rem, 1vw + 1.1rem, 1.75rem); margin: 2.2em 0 .6em; }
+.legal h2:first-child { margin-top: 0; }
+.legal h3 { margin: 1.6em 0 .4em; font-size: 1.08rem; }
+.legal p, .legal li { color: #2a3a45; }
+.legal ul { padding-left: 1.2em; margin: 0 0 1em; }
+.legal li { margin-bottom: .4em; }
+.legal a { color: var(--ink); text-underline-offset: 3px; }
+.legal .meta { color: var(--muted); font-size: .95rem; margin-bottom: 2em; }
+.legal-table-wrap { overflow-x: auto; margin: 0 0 1.4em; }
+.legal table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .95rem; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid var(--line); }
+.legal th { background: var(--stone); color: var(--ink); }
+mark.todo { background: #fff2b3; color: #5a4300; padding: 0 4px; border-radius: 3px; }
+
+/* ---------- Secțiunea „Intervenții rapide” (homepage) ---------- */
+.rapide-wa { margin: 18px 0 0; }

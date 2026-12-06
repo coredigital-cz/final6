@@ -6,22 +6,18 @@
   // Pune aici cheia Web3Forms (de pe web3forms.com). Cât timp e "PUNE_AICI_CHEIA",
   // formularul trimite mesajul pe WhatsApp în loc de email.
   var CONFIG = {
-    web3formsKey: "PUNE_AICI_CHEIA",
+    web3formsKey: "3ecc32d1-c96b-4052-a272-ae5af51b6531",
     whatsapp: "40725376962",
     phoneDisplay: "0725 376 962"
   };
 
   var root = document.documentElement.getAttribute("data-root") || "";
 
-  // ---------- Tracking (Google Ads / GA4, dacă e instalat) ----------
+  // ---------- Tracking (Google Ads / GA4) ----------
+  // Evenimentele trec prin consent.js și pleacă spre Google doar dacă vizitatorul a acceptat cookie-urile.
   function track(name, params) {
-    params = params || {};
     try {
-      if (typeof window.gtag === "function") window.gtag("event", name, params);
-      window.dataLayer = window.dataLayer || [];
-      var ev = { event: name };
-      for (var k in params) ev[k] = params[k];
-      window.dataLayer.push(ev);
+      if (window.riConsent && typeof window.riConsent.event === "function") window.riConsent.event(name, params || {});
     } catch (e) {}
   }
   document.addEventListener("click", function (e) {
@@ -121,7 +117,7 @@
         .then(function (json) {
           if (!json || !json.success) throw new Error((json && json.message) || "error");
           track("trimitere_formular", { metoda: "email" });
-          window.location.href = thanksUrl;
+          setTimeout(function () { window.location.href = thanksUrl; }, 300);  // lasă evenimentul să plece spre Google
         })
         .catch(function () {
           if (note) {
