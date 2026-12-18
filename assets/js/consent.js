@@ -12,9 +12,9 @@
     // Etichetele conversiilor din Google Ads: doar partea de după "/" din
     // "AW-123456789/AbC-D_efG1hIjK2lMn". Lasă "" dacă nu ai creat încă acțiunea.
     conversions: {
-      click_telefon: "",
-      click_whatsapp: "",
-      trimitere_formular: ""
+      click_telefon: "Wk_DCP-H2sYdENaI86pF",       // Ads: "Contact" (click pe numărul de telefon)
+      click_whatsapp: "XpH7CP_Cts8dENaI86pF",      // Ads: "Click WhatsApp (site)"
+      trimitere_formular: "aNhDCIiT18YdENaI86pF"   // Ads: "Submit lead form"
     },
     storageKey: "ri_consent_v1",
     maxAgeDays: 180          // după 6 luni vizitatorul este întrebat din nou
