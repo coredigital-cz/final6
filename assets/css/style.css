@@ -551,3 +551,30 @@ h3 { font-size: 1.22rem; line-height: 1.2; font-stretch: 106%; font-variation-se
 }
 
 .page-hero h1 { font-size: clamp(2rem, 2.6vw + 1rem, 3.3rem); }
+
+/* ---------- Recenzii ---------- */
+.reviews .section-head-row { align-items: center; }
+.reviews-summary { font-weight: 700; color: #e9edf0 !important; }
+.reviews-list {
+  list-style: none; margin: 0; padding: 0 0 8px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent;
+}
+.review {
+  scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 16px;
+  background: var(--ink-2); border: 1px solid var(--ink-soft); border-radius: 14px;
+  padding: 26px 24px 22px;
+}
+.review blockquote { margin: 0; color: #e9edf0; font-size: 1.04rem; line-height: 1.6; flex: 1; }
+.review-by { margin: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 14px; border-top: 1px solid var(--ink-soft); }
+.review-by strong { color: #fff; font-weight: 700; }
+.review-by span { color: #9fb0bb; font-size: .9rem; }
+.stars { display: inline-flex; gap: 3px; }
+.stars svg { width: 19px; height: 19px; }
+.stars .on { fill: var(--brass); }
+.stars .off { fill: var(--ink-soft); }
+.reviews-list:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+@media (max-width: 980px) { .reviews-list { grid-auto-columns: calc((100% - 24px) / 2); } }
+@media (max-width: 600px) { .reviews-list { grid-auto-columns: 86%; gap: 14px; } .review { padding: 22px 20px 18px; } }

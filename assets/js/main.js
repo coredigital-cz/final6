@@ -178,6 +178,67 @@
     box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
   }
 
+  // ---------- Recenzii ----------
+  // Datele stau în assets/data/recenzii.json. Secțiunea rămâne ascunsă cât timp lista e goală.
+  // Format: { "sursa": { "nume": "Google", "url": "...", "nota": 4.9, "numar": 37 },
+  //           "recenzii": [ { "nume": "...", "text": "...", "stele": 5, "data": "2026-11" } ] }
+  var revSection = document.querySelector("[data-reviews]");
+  if (revSection && window.fetch) {
+    var LUNI = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
+    var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>';
+    var plural = function (n) { return n === 1 ? "1 recenzie" : n + (n % 100 >= 20 || n % 100 === 0 ? " de recenzii" : " recenzii"); };
+    var stars = function (n) {
+      var w = document.createElement("span");
+      w.className = "stars";
+      w.setAttribute("role", "img");
+      w.setAttribute("aria-label", n + " din 5 stele");
+      for (var i = 1; i <= 5; i++) w.insertAdjacentHTML("beforeend", STAR.replace("<svg", '<svg class="' + (i <= n ? "on" : "off") + '"'));
+      return w;
+    };
+    fetch(new URL(revSection.getAttribute("data-reviews"), new URL(root || "./", window.location.href)).href, { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var list = d && Array.isArray(d.recenzii) ? d.recenzii.filter(function (r) { return r && r.nume && r.text; }) : [];
+        if (!list.length) return;
+        var src = d.sursa || {};
+        var ul = revSection.querySelector("[data-reviews-list]");
+        list.forEach(function (r) {
+          var n = Math.max(1, Math.min(5, Math.round(Number(r.stele) || 5)));
+          var li = document.createElement("li");
+          li.className = "review";
+          li.appendChild(stars(n));
+          var q = document.createElement("blockquote");
+          q.textContent = r.text;
+          li.appendChild(q);
+          var who = document.createElement("p");
+          who.className = "review-by";
+          var name = document.createElement("strong");
+          name.textContent = r.nume;
+          who.appendChild(name);
+          var meta = [];
+          if (src.nume) meta.push("Recenzie " + src.nume);
+          var m = /^(\d{4})-(\d{2})/.exec(r.data || "");
+          if (m && LUNI[+m[2] - 1]) meta.push(LUNI[+m[2] - 1] + " " + m[1]);
+          if (meta.length) { var sm = document.createElement("span"); sm.textContent = meta.join(", "); who.appendChild(sm); }
+          li.appendChild(who);
+          ul.appendChild(li);
+        });
+        var sum = revSection.querySelector("[data-reviews-summary]");
+        if (sum && src.nota && src.numar) {
+          sum.textContent = String(src.nota).replace(".", ",") + " din 5 pe " + (src.nume || "Google") + ", din " + plural(Number(src.numar)) + ".";
+          sum.hidden = false;
+        }
+        var link = revSection.querySelector("[data-reviews-source]");
+        if (link && /^https:\/\//.test(src.url || "")) {
+          link.href = src.url;
+          link.textContent = "Toate recenziile pe " + (src.nume || "Google");
+          link.hidden = false;
+        }
+        revSection.hidden = false;
+      })
+      .catch(function () {});
+  }
+
   // ---------- An curent în footer ----------
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
